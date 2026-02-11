@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Catalyst | Professional Authority & Side Income</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-soft: #faf9f6; 
+            --accent: #4f46e5; 
+            --text-main: #111827;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --success-green: #166534;
+            --success-bg: #f0fdf4;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        nav { padding: 1.5rem 8%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -1px; }
+
+        .hero { padding: 40px 8% 60px; max-width: 1000px; }
+        h1 { font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -2px; margin-bottom: 1.5rem; }
+
+        /* No Education Banner */
+        .info-banner {
+            background: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            padding: 1rem 1.5rem;
+            border-radius: 100px;
+            margin-bottom: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--success-green);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .section-tag { color: var(--accent); text-transform: uppercase; font-size: 0.8rem; font-weight: 800; letter-spacing: 1.5px; display: block; margin-bottom: 1rem; }
+
+        /* The 3 Core Pillars */
+        .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; padding: 0 8% 80px; }
+        .pillar-card { background: var(--white); padding: 2.5rem; border-radius: 24px; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+
+        /* Side Income Section */
+        .income-section { background: #f1f5f9; padding: 80px 8%; }
+        .income-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 40px; }
+        .income-card { background: white; padding: 2rem; border-radius: 24px; border-bottom: 4px solid var(--accent); }
+
+        /* Success Stories */
+        .success-section { padding: 80px 8%; background: white; }
+        .story-card { border-left: 3px solid var(--accent); padding-left: 1.5rem; margin-bottom: 30px; }
+        .impact-num { font-size: 2rem; font-weight: 800; color: var(--text-main); display: block; }
+
+        /* Buttons & Modal */
+        .btn-main { background: var(--text-main); color: white; padding: 1.2rem 2.5rem; border-radius: 100px; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+        .btn-main:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .overlay.active { display: flex; }
+        .modal { width: 95%; max-width: 700px; height: 90vh; background: white; border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 50px 100px rgba(0,0,0,0.1); }
+        iframe { flex-grow: 1; border: none; width: 100%; }
+
+        footer { padding: 60px 8%; background: var(--text-main); color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+
+        @media (max-width: 768px) {
+            .hero, .income-section, .success-section { padding-left: 5%; padding-right: 5%; }
+            footer { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CareerCatalyst.</div>
+    </nav>
+
+    <section class="hero">
+        <div class="info-banner">
+            <i data-lucide="shield-check" size="18"></i>
+            <span>No minimum education required. We teach, then you earn.</span>
+        </div>
+        <h1>Your journey from <span style="color:var(--accent)">ambition</span> to authority.</h1>
+        <p style="font-size: 1.25rem; color: var(--text-light); max-width: 600px;">A masterclass ecosystem for students and young professionals to build high-value brands and immediate side-income.</p>
+        <button class="btn-main" onclick="openForm()">Start Your Catalyst Journey <i data-lucide="arrow-right"></i></button>
+    </section>
+
+    <section class="pillar-grid">
+        <div class="pillar-card">
+            <h3 style="margin-top:0">Personal Mentorship</h3>
+            <p style="color:var(--text-light)">Get 1:1 roadmap guidance from experienced leaders who know how to navigate the market.</p>
+        </div>
+        <div class="pillar-card">
+            <h3 style="margin-top:0">Personal Branding</h3>
+            <p style="color:var(--text-light)">Re-engineer your digital and professional narrative to become the obvious choice in your niche.</p>
+        </div>
+        <div class="pillar-card">
+            <h3 style="margin-top:0">Earning Potential</h3>
+            <p style="color:var(--text-light)">Master the psychology of high-stakes negotiation to claim your true market value from day one.</p>
+        </div>
+    </section>
+
+    <section class="income-section">
+        <span class="section-tag">For Students</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; margin: 0;">Side Income Opportunities</h2>
+        <div class="income-grid">
+            <div class="income-card">
+                <i data-lucide="laptop" style="color:var(--accent); margin-bottom:1rem"></i>
+                <h4 style="margin:0 0 10px 0">Service Mastery</h4>
+                <p style="font-size: 0.9rem; color: var(--text-light);">We teach you in-demand digital skills that allow you to bill clients weekly.</p>
+            </div>
+            <div class="income-card">
+                <i data-lucide="rocket" style="color:var(--accent); margin-bottom:1rem"></i>
+                <h4 style="margin:0 0 10px 0">Zero Entry Barrier</h4>
+                <p style="font-size: 0.9rem; color: var(--text-light);">No degrees needed. Your earnings are tied directly to the skills we help you build.</p>
+            </div>
+            <div class="income-card">
+                <i data-lucide="users-2" style="color:var(--accent); margin-bottom:1rem"></i>
+                <h4 style="margin:0 0 10px 0">Flexible Growth</h4>
+                <p style="font-size: 0.9rem; color: var(--text-light);">Designed to fit around your studies. Earn on your own time, at your own pace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="success-section">
+        <span class="section-tag">Success Stories</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 40px;">Impact in Action</h2>
+        <div class="pillar-grid" style="padding:0">
+            <div class="story-card">
+                <span class="impact-num">₹15k+/mo</span>
+                <p style="font-weight:700; margin:5px 0">Side Income Achieved</p>
+                <p style="font-style:italic; color:var(--text-light)">"The branding strategies helped me land my first retainer within weeks of starting."</p>
+            </div>
+            <div class="story-card">
+                <span class="impact-num">Top 1%</span>
+                <p style="font-weight:700; margin:5px 0">Profile Visibility</p>
+                <p style="font-style:italic; color:var(--text-light)">"Mentorship gave me the clarity to pivot my career and double my expected value."</p>
+            </div>
+            <div class="story-card">
+                <span class="impact-num">500+</span>
+                <p style="font-weight:700; margin:5px 0">Students Empowered</p>
+                <p style="font-style:italic; color:var(--text-light)">"I finally learned how to monetize my time without sacrificing my education."</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">CareerCatalyst.</div>
+        <a href="mailto:careercatalystgroup9@gmail.com" style="color:white; text-decoration:none; font-weight:600;">careercatalystgroup9@gmail.com</a>
+    </footer>
+
+    <div class="overlay" id="formOverlay">
+        <div class="modal">
+            <div style="padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9;">
+                <span style="font-weight: 800;">Application Form</span>
+                <i data-lucide="x" onclick="closeForm()" style="cursor:pointer;"></i>
+            </div>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSczgqmljtbXy5gLTR9jO156aeZC7lkYpo6SIH-rqtUWMs-7Hw/viewform?embedded=true">Loading…</iframe>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function openForm() { document.getElementById('formOverlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeForm() { document.getElementById('formOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; }
+    </script>
+</body>
+</html>
